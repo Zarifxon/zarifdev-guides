@@ -293,7 +293,10 @@
   // deep links: startapp=post_<id> opens a post, startapp=<guide id> (or guide_<id>) opens a guide
   var start = (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ||
     new URLSearchParams(location.search).get("tgWebAppStartParam") || "";
-  if (start && /^[A-Za-z0-9_-]+$/.test(start) && !location.hash) {
+  // Telegram opens the app with its own data in the hash (#tgWebAppData=...), so only our own
+  // routes count as "already somewhere".
+  var ownRoute = /^#(post=|g=|guides$|stats$|feed$)/.test(location.hash);
+  if (start && /^[A-Za-z0-9_-]+$/.test(start) && !ownRoute) {
     if (/^post_/.test(start)) location.hash = "post=" + start.slice(5);
     else location.hash = "g=" + start.replace(/^guide_/, "");
   }
