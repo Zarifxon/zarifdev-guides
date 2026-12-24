@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zarif dev: qo'llanmalar</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: var(--tg-theme-bg-color, #ffffff);
+    --text: var(--tg-theme-text-color, #16181d);
+    --hint: var(--tg-theme-hint-color, #7d8590);
+    --link: var(--tg-theme-link-color, #2f7de1);
+    --card: var(--tg-theme-secondary-bg-color, #f2f4f7);
+    --btn: var(--tg-theme-button-color, #2f7de1);
+    --btn-text: var(--tg-theme-button-text-color, #ffffff);
+    --accent: var(--tg-theme-accent-text-color, var(--link));
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.tg) {
+      --bg: #0f1115; --text: #e8eaed; --hint: #8b929b; --link: #6ab0ff;
+      --card: #1a1d23; --btn: #3a8cf0; --btn-text: #fff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  header.top { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .logo {
+    width: 44px; height: 44px; border-radius: 12px; flex: none;
+    display: grid; place-items: center; font-weight: 700; font-size: 18px;
+    background: var(--btn); color: var(--btn-text);
+  }
+  .top h1 { font-size: 20px; line-height: 1.25; margin: 0; }
+  .top p { margin: 2px 0 0; color: var(--hint); font-size: 14px; }
+  .search {
+    width: 100%; border: 0; outline: 0; border-radius: 12px; padding: 12px 14px;
+    background: var(--card); color: var(--text); font: inherit; margin-bottom: 16px;
+  }
+  .search::placeholder { color: var(--hint); }
+  .list { display: grid; gap: 10px; }
+  .card {
+    display: block; width: 100%; text-align: left; border: 0; cursor: pointer;
+    background: var(--card); color: var(--text); border-radius: 14px; padding: 14px 16px; font: inherit;
+  }
+  .card:active { opacity: .75; }
+  .card h2 { font-size: 17px; line-height: 1.35; margin: 0 0 4px; }
+  .card p { margin: 0; color: var(--hint); font-size: 14px; line-height: 1.45; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+  .date { color: var(--hint); font-size: 13px; margin-right: 4px; }
+  .tag {
+    font-size: 12px; padding: 2px 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--btn) 14%, transparent); color: var(--accent);
+  }
+  .empty, .error { color: var(--hint); text-align: center; padding: 48px 12px; }
+  article h1 { font-size: 24px; line-height: 1.3; margin: 4px 0 6px; }
+  article .date { display: block; margin-bottom: 18px; }
+  article h2 { font-size: 20px; line-height: 1.35; margin: 28px 0 8px; }
+  article h3 { font-size: 17px; line-height: 1.4; margin: 22px 0 6px; }
+  article p, article ul, article ol, article blockquote, article pre { margin: 0 0 14px; }
+  article ul, article ol { padding-left: 22px; }
+  article li { margin: 4px 0; }
+  article a { color: var(--link); text-decoration: none; }
+  article blockquote {
+    border-left: 3px solid var(--btn); padding: 8px 12px; background: var(--card);
+    border-radius: 0 10px 10px 0;
+  }
+  article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em;
+    background: var(--card); padding: 1px 5px; border-radius: 6px;
+  }
+  article pre { background: var(--card); padding: 12px; border-radius: 10px; overflow-x: auto; }
+  article pre code { background: none; padding: 0; }
+  article img { max-width: 100%; border-radius: 10px; }
+  .back {
+    border: 0; background: none; color: var(--link); font: inherit; padding: 0; margin-bottom: 8px; cursor: pointer;
+  }
+  .tg .back { display: none; }
+  .channel {
+    display: block; text-align: center; margin-top: 28px; padding: 13px; border-radius: 12px;
+    background: var(--btn); color: var(--btn-text); text-decoration: none; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<main id="app"><div class="empty">Yuklanmoqda…</div></main>
+<script>
+(function () {
+  "use strict";
+  var tg = window.Telegram && window.Telegram.WebApp;
+  var inTelegram = !!(tg && tg.initData !== undefined && tg.platform && tg.platform !== "unknown");
+  var app = document.getElementById("app");
+  var CHANNEL = "https://t.me/zarifdev";
+  var guides = [];
+
+  if (inTelegram) {
+    document.documentElement.classList.add("tg");
+    tg.ready();
+    tg.expand();
+    tg.BackButton.onClick(function () { go(""); });
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function safeUrl(u) {
+    return /^(https?:\/\/|guides\/|img\/)[^\s"]*$/i.test(u) ? u : "#";
+  }
+  // Inline Markdown on already-escaped text.
+  function inline(s) {
+    return s
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, u) { return '<img alt="' + alt + '" src="' + safeUrl(u) + '">'; })
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, t, u) { return '<a href="' + safeUrl(u) + '">' + t + "</a>"; })
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  }
+  function markdown(md) {
+    var lines = esc(md).replace(/\r/g, "").split("\n"), html = [], para = [], list = null, code = null;
+    function flush() {
+      if (para.length) { html.push("<p>" + inline(para.join(" ")) + "</p>"); para = []; }
+      if (list) { html.push("<" + list.tag + ">" + list.items.map(function (i) { return "<li>" + inline(i) + "</li>"; }).join("") + "</" + list.tag + ">"); list = null; }
+    }
+    lines.forEach(function (raw) {
+      if (code !== null) {
+        if (/^```/.test(raw)) { html.push("<pre><code>" + code.join("\n") + "</code></pre>"); code = null; }
+        else code.push(raw);
+        return;
+      }
+      var line = raw.trim(), m;
+      if (/^```/.test(line)) { flush(); code = []; }
+      else if (!line) flush();
+      else if ((m = line.match(/^(#{1,3})\s+(.*)$/))) { flush(); var n = Math.min(m[1].length + 1, 3); html.push("<h" + n + ">" + inline(m[2]) + "</h" + n + ">"); }
+      else if ((m = line.match(/^&gt;\s?(.*)$/))) { flush(); html.push("<blockquote>" + inline(m[1]) + "</blockquote>"); }
+      else if ((m = line.match(/^([-*]|\d+[.)])\s+(.*)$/))) {
+        var tag = /\d/.test(m[1]) ? "ol" : "ul";
+        if (para.length || (list && list.tag !== tag)) flush();
+        if (!list) list = { tag: tag, items: [] };
+        list.items.push(m[2]);
+      } else { if (list) flush(); para.push(line); }
+    });
+    if (code !== null) html.push("<pre><code>" + code.join("\n") + "</code></pre>");
+    flush();
+    return html.join("\n");
+  }
+
+  function fmtDate(d) {
+    var months = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
+    return m ? (+m[3]) + "-" + months[+m[2] - 1] + ", " + m[1] : "";
+  }
+  function meta(g) {
+    return '<div class="meta">' + (g.date ? '<span class="date">' + esc(fmtDate(g.date)) + "</span>" : "") +
+      (g.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>";
+  }
+
+  function renderList(filter) {
+    if (inTelegram) tg.BackButton.hide();
+    var q = (filter || "").toLowerCase();
+    var shown = guides.filter(function (g) {
+      return !q || (g.title + " " + (g.summary || "") + " " + (g.tags || []).join(" ")).toLowerCase().indexOf(q) >= 0;
+    });
+    app.innerHTML =
+      '<header class="top"><div class="logo">Zd</div><div><h1>Zarif dev: qo\u2018llanmalar</h1>' +
+      "<p>Yangiliklardan amalda qanday foydalanish</p></div></header>" +
+      (guides.length ? '<input class="search" type="search" placeholder="Qidirish: mavzu yoki kasb" value="' + esc(filter || "") + '">' : "") +
+      '<div class="list">' + (shown.length ? shown.map(function (g) {
+        return '<button class="card" data-id="' + esc(g.id) + '"><h2>' + esc(g.title) + "</h2>" +
+          (g.summary ? "<p>" + esc(g.summary) + "</p>" : "") + meta(g) + "</button>";
+      }).join("") : '<div class="empty">' + (guides.length ? "Hech narsa topilmadi." : "Hozircha qo\u2018llanma yo\u2018q. Tez orada paydo bo\u2018ladi.") + "</div>") + "</div>" +
+      '<a class="channel" href="' + CHANNEL + '">\uD83D\uDCE2 Kanalga o\u2018tish</a>';
+    var input = app.querySelector(".search");
+    if (input) {
+      input.addEventListener("input", function () {
+        var pos = input.selectionStart; renderList(input.value);
+        var again = app.querySelector(".search"); again.focus(); again.setSelectionRange(pos, pos);
+      });
+    }
+  }
+
+  function renderGuide(id) {
+    var g = guides.filter(function (x) { return x.id === id; })[0];
+    if (!g) { renderList(""); return; }
+    if (inTelegram) tg.BackButton.show();
+    window.scrollTo(0, 0);
+    app.innerHTML = '<button class="back">\u2190 Barcha qo\u2018llanmalar</button><article><h1>' + esc(g.title) + "</h1>" +
+      '<span class="date">' + esc(fmtDate(g.date)) + '</span><div class="body"><div class="empty">Yuklanmoqda…</div></div></article>';
+    fetch("guides/" + encodeURIComponent(id) + ".md", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (md) {
+        app.querySelector(".body").innerHTML = markdown(md) +
+          '<a class="channel" href="' + CHANNEL + '">\uD83D\uDCE2 Boshqa yangiliklar: @zarifdev</a>';
+      })
+      .catch(function () { app.querySelector(".body").innerHTML = '<div class="error">Qo\u2018llanmani ochib bo\u2018lmadi. Keyinroq urinib ko\u2018ring.</div>'; });
+  }
+
+  function current() {
+    var h = /[#&]g=([A-Za-z0-9_-]+)/.exec(location.hash);
+    return h ? h[1] : "";
+  }
+  function go(id) {
+    if (id) location.hash = "g=" + id;
+    else history.replaceState(null, "", location.pathname + location.search);
+    route();
+  }
+  function route() { var id = current(); if (id) renderGuide(id); else renderList(""); }
+
+  app.addEventListener("click", function (e) {
+    var card = e.target.closest(".card");
+    if (card) { go(card.getAttribute("data-id")); return; }
+    if (e.target.closest(".back")) { go(""); return; }
+    var a = e.target.closest("a");
+    if (a && inTelegram) {
+      var href = a.getAttribute("href") || "";
+      if (/^https?:\/\/t\.me\//i.test(href)) { e.preventDefault(); tg.openTelegramLink(href); }
+      else if (/^https?:\/\//i.test(href)) { e.preventDefault(); tg.openLink(href); }
+    } else if (a && /^https?:\/\//i.test(a.getAttribute("href") || "")) {
+      a.target = "_blank"; a.rel = "noopener";
+    }
+  });
+  window.addEventListener("hashchange", route);
+
+  fetch("guides/index.json", { cache: "no-cache" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      guides = (data.guides || []).slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+      var start = (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ||
+        new URLSearchParams(location.search).get("tgWebAppStartParam") || "";
+      if (start && /^[A-Za-z0-9_-]+$/.test(start) && !current()) location.hash = "g=" + start;
+      route();
+    })
+    .catch(function () { app.innerHTML = '<div class="error">Ro\u2018yxatni yuklab bo\u2018lmadi. Internetni tekshiring.</div>'; });
+})();
+</script>
+</body>
+</html>
