@@ -1,2 +1,2 @@
-// Address of the platform server (Cloudflare Worker). Filled in after deployment.
-window.ZD_API = "";
+// Address of the platform server (Cloudflare Worker).
+window.ZD_API = "https://zarifdev-platform.zarifdev.workers.dev";
