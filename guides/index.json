@@ -1,1 +1,17 @@
-{"guides": []}
+{
+  "guides": [
+    {
+      "id": "pangram-4-2",
+      "title": "Pangram 4.2: matnni AI yozganini tekshirish",
+      "date": "2026-12-25",
+      "summary": "O'qituvchi, muharrir va talaba uchun qadam-baqadam qo'llanma",
+      "tags": [
+        "O'qituvchi",
+        "Muharrir",
+        "SMM",
+        "Talaba"
+      ],
+      "hidden": true
+    }
+  ]
+}
