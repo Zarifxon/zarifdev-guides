@@ -95,7 +95,7 @@
   var inTelegram = !!(tg && tg.initData !== undefined && tg.platform && tg.platform !== "unknown");
   var app = document.getElementById("app");
   var CHANNEL = "https://t.me/zarifdev";
-  var guides = [];
+  var guides = [], allGuides = [];
 
   if (inTelegram) {
     document.documentElement.classList.add("tg");
@@ -183,7 +183,7 @@
   }
 
   function renderGuide(id) {
-    var g = guides.filter(function (x) { return x.id === id; })[0];
+    var g = allGuides.filter(function (x) { return x.id === id; })[0];
     if (!g) { renderList(""); return; }
     if (inTelegram) tg.BackButton.show();
     window.scrollTo(0, 0);
@@ -227,7 +227,9 @@
   fetch("guides/index.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      guides = (data.guides || []).slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+      // hidden guides are drafts: not listed, but open from a direct link for review
+      allGuides = (data.guides || []);
+      guides = allGuides.filter(function (g) { return !g.hidden; }).slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
       var start = (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ||
         new URLSearchParams(location.search).get("tgWebAppStartParam") || "";
       if (start && /^[A-Za-z0-9_-]+$/.test(start) && !current()) location.hash = "g=" + start;
