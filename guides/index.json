@@ -36,6 +36,18 @@
         "SMM"
       ],
       "hidden": false
+    },
+    {
+      "id": "things-mcp",
+      "title": "Things'ni ChatGPT va Claude'ga ulash",
+      "date": "2026-12-26",
+      "summary": "Dasturchi, o'qituvchi va talaba uchun qadamlar",
+      "tags": [
+        "Dasturchi",
+        "O'qituvchi",
+        "Talaba"
+      ],
+      "hidden": true
     }
   ]
 }
