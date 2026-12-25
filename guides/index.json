@@ -24,6 +24,18 @@
         "Dasturchi"
       ],
       "hidden": false
+    },
+    {
+      "id": "ai-agent-nazorati",
+      "title": "AI agentlarni nazoratda ushlash",
+      "date": "2026-12-26",
+      "summary": "Dasturchi, o'qituvchi va SMM uchun qadamlar",
+      "tags": [
+        "Dasturchi",
+        "O'qituvchi",
+        "SMM"
+      ],
+      "hidden": true
     }
   ]
 }
