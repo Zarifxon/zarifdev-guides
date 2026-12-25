@@ -12,6 +12,18 @@
         "Talaba"
       ],
       "hidden": false
+    },
+    {
+      "id": "korea-bojxona",
+      "title": "Ma'lumot sizganda firibgarlikdan himoyalanish",
+      "date": "2026-12-26",
+      "summary": "Sayohatchi, agentlik xodimi va dasturchi uchun qadamlar",
+      "tags": [
+        "Sayohatchi",
+        "Turizm",
+        "Dasturchi"
+      ],
+      "hidden": true
     }
   ]
 }
