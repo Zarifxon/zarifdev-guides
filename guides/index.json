@@ -48,6 +48,18 @@
         "Talaba"
       ],
       "hidden": false
+    },
+    {
+      "id": "happyshrimp-2",
+      "title": "HappyShrimp 2.0 bilan musiqa yaratish",
+      "date": "2026-12-27",
+      "summary": "SMM, kontent yaratuvchi va o'qituvchi uchun qadamlar",
+      "tags": [
+        "SMM",
+        "Kontent",
+        "O'qituvchi"
+      ],
+      "hidden": true
     }
   ]
 }
