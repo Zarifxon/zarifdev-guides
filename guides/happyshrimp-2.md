@@ -33,7 +33,7 @@ Misol: ingliz tilidagi hafta kunlari haqida 1 daqiqalik qo'shiq.
 ## Cheklovlar va ehtiyot choralari
 
 - Begona odamning ovozi, qo'shig'i yoki she'rini ruxsatsiz ishlatmang.
-- Har bir qo'shiq oxirida standart holatda "AI yaratgan" degan ovozli eslatma bor.
+- Alibaba hujjatiga ko'ra, API orqali yaratilgan trek oxiriga standart holatda xitoycha "bu kontent AI tomonidan yaratilgan" degan ovozli eslatma qo'shiladi. Ishlatishdan oldin trek oxirini tinglang. Saytda qanday ekanini tekshirmadik.
 - Yaratilgan qo'shiqdan tijorat maqsadida foydalanish shartlari manbada ko'rsatilmagan. Reklamada ishlatishdan oldin sayt shartlarini o'qing.
 - O'zbek tili manbada tilga olinmagan (Xitoy, ingliz, koreys va boshqalar), natijani tinglab tekshiring.
 - Sayt sahifasini o'zimiz sinab ko'rmadik; qadamlar taxminiy bo'lishi mumkin.
