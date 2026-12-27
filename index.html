@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zarif dev</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <style>
   :root {
     --bg: var(--tg-theme-bg-color, #ffffff);
@@ -103,6 +103,39 @@
   .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
   .bar i { display: block; width: 100%; max-width: 28px; background: var(--btn); border-radius: 6px 6px 2px 2px; }
   .bar span { position: absolute; bottom: -20px; font-size: 11px; color: var(--hint); }
+  /* Computer: wider page, cards in columns, readable article width. Phone keeps the layout above. */
+  @media (min-width: 860px) {
+    main { max-width: 1160px; padding: 28px 32px 72px; }
+    header.top { margin-bottom: 18px; }
+    .logo { width: 52px; height: 52px; font-size: 20px; border-radius: 14px; }
+    .top h1 { font-size: 26px; }
+    .top p { font-size: 14px; }
+    .tabs { margin: 0 0 24px; padding: 0; overflow: visible; }
+    .tabs a { padding: 9px 18px; font-size: 15px; }
+    .tabs a:hover:not(.on) { background: color-mix(in srgb, var(--btn) 14%, var(--card)); }
+    .list { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; align-items: start; }
+    .list > .ad { grid-column: 1 / -1; margin: 0; }
+    .card { transition: transform .15s, box-shadow .15s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    .card:active { opacity: 1; }
+    .card h2 { font-size: 18px; }
+    .ad.big { flex-direction: row; align-items: center; }
+    .ad.big img { width: 360px; flex: none; }
+    .ad.big .ad-body { padding: 16px 20px; font-size: 16px; }
+    .back, article, .add-comment { max-width: 780px; margin-left: auto; margin-right: auto; }
+    .back { display: block; width: 100%; text-align: left; }
+    article { font-size: 17px; line-height: 1.7; }
+    article h1 { font-size: 32px; }
+    article h2 { font-size: 23px; margin-top: 34px; }
+    .btn { width: auto; display: inline-block; padding: 12px 28px; margin-right: 8px; }
+    .lock .btn { display: block; width: 100%; max-width: 360px; margin: 10px auto 0; }
+    .votes > div { max-width: 420px; }
+    .hero-stat { padding: 26px 28px; }
+    .hero-stat b { font-size: 52px; }
+    .grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .bars { height: 220px; }
+    #toast { bottom: 36px; }
+  }
   #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); opacity: 0; transition: .2s; background: #222; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; pointer-events: none; max-width: 90%; text-align: center; }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -110,6 +143,6 @@
 <body>
 <main id="app"><div class="empty">Yuklanmoqda…</div></main>
 <div id="toast"></div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
