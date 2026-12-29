@@ -60,6 +60,16 @@
         "O'qituvchi"
       ],
       "hidden": false
+    },
+    {
+      "id": "codex-ios-preview",
+      "title": "Codex Cloud'da iPhone ilovasini sinash",
+      "date": "2026-12-29",
+      "summary": "Codex Cloud'ning iPhone va iPad jonli ko'rinishidan qanday foydalanish mumkin.",
+      "tags": [
+        "AI"
+      ],
+      "hidden": true
     }
   ]
 }
