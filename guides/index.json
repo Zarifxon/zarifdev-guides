@@ -70,6 +70,17 @@
         "AI"
       ],
       "hidden": false
+    },
+    {
+      "id": "artex-himoya",
+      "title": "ARTEX hujumlaridan tizimni himoyalash",
+      "date": "2026-12-30",
+      "summary": "FTB tavsiyalari asosida administrator, dasturchi va tahlilchi uchun himoya choralari.",
+      "tags": [
+        "Kiberxavfsizlik",
+        "AI"
+      ],
+      "hidden": true
     }
   ]
 }
