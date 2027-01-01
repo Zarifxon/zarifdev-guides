@@ -81,6 +81,17 @@
         "AI"
       ],
       "hidden": false
+    },
+    {
+      "id": "2027-01-01-grok-5",
+      "title": "Grok 5 beta: kimga ochiq va qanday boshlash kerak",
+      "date": "2027-01-01",
+      "summary": "Beta'ga so'rov, API narxi, imkoniyatlar va cheklovlar",
+      "tags": [
+        "AI",
+        "Grok"
+      ],
+      "hidden": true
     }
   ]
 }
