@@ -91,7 +91,7 @@
         "AI",
         "Grok"
       ],
-      "hidden": true
+      "hidden": false
     }
   ]
 }
